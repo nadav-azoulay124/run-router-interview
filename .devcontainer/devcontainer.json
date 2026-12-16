@@ -1,0 +1,10 @@
+{
+  "name": "Run router interview",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "customizations": {
+    "vscode": {
+      "extensions": ["anthropic.claude-code"]
+    }
+  },
+  "postCreateCommand": "pip install --user -r python/requirements.txt && npm install --prefix typescript"
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "run_175f7d",
+    "agent": "maintenance",
+    "summary": "Dana Levi rents an apartment at 12 Oak Street. She reported a leak under her kitchen sink. A plumber named Mike is coming to fix it on Thursday at 9am. The job is still open."
+  },
+  {
+    "id": "run_3086c4",
+    "agent": "maintenance",
+    "summary": "Dana Levi rents an apartment at 12 Oak Street. Her air conditioner stopped cooling. A technician checked it and ordered a spare part, which should arrive in about a week. The job is still open."
+  },
+  {
+    "id": "run_8c7d6e",
+    "agent": "maintenance",
+    "summary": "Sarah Ben-David rents an apartment at 7 Maple Court. Her dishwasher stopped draining. A handyman named Joe replaced a part and Sarah confirmed it works. The job is finished."
+  },
+  {
+    "id": "run_0d1514",
+    "agent": "lease_renewal",
+    "summary": "Dana Levi's rental contract at 12 Oak Street ends on December 31. We sent her an offer to stay for another year. We are waiting for her answer. The job is still open."
+  },
+  {
+    "id": "run_b56212",
+    "agent": "lease_renewal",
+    "summary": "Dana Weiss's rental contract at 15 Pine Ridge Road ends on January 15. We sent her an offer to stay for another year. We are waiting for her answer. The job is still open."
+  }
+]

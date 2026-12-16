@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>PM assistant</title>
+        <link rel="stylesheet" href="/styles.css">
+        <script src="/vendor/htmx.min.js"></script>
+    </head>
+    <body hx-on:htmx:config-request="showSentMessage(event)">
+        <div class="app">
+            <aside>
+                <h2>Runs</h2>
+                <div id="runs" hx-get="/runs" hx-trigger="load">Loading…</div>
+            </aside>
+            <main>
+                <header>
+                    <h1>PM assistant <span class="language" hx-get="/language" hx-trigger="load"></span></h1>
+                    <button class="secondary" hx-post="/reset" hx-target="#log" hx-swap="innerHTML">Reset chat</button>
+                </header>
+                <div id="log" aria-live="polite" hx-get="/messages" hx-trigger="load"
+                     hx-on::after-swap="this.scrollTop = this.scrollHeight"
+                     hx-on::oob-after-swap="this.scrollTop = this.scrollHeight"></div>
+                <div id="thinking" class="indicator">Thinking…</div>
+                <form hx-post="/chat" hx-target="#log" hx-swap="beforeend" hx-indicator="#thinking"
+                      hx-disabled-elt="find input, find button, #tests button"
+                      hx-on::before-request="this.reset()"
+                      hx-on::after-request="this.querySelector('input').focus()">
+                    <label for="message" hidden>Message</label>
+                    <input id="message" name="message" autocomplete="off" placeholder="Type a message…"
+                           required pattern=".*\S.*" title="Type a message">
+                    <button>Send</button>
+                </form>
+            </main>
+            <section id="tests">
+                <div class="tests-head">
+                    <h2>Tests</h2>
+                    <span id="test-summary" class="runs-count"></span>
+                    <button id="run-all" onclick="runAllTests()">Run all</button>
+                </div>
+                <div id="cases" hx-get="/eval/cases" hx-trigger="load" hx-on::after-swap="updateTestSummary()">Loading…</div>
+            </section>
+        </div>
+        <script>
+            // Show the PM's message in the chat as soon as it is sent, before the agent answers.
+            const showSentMessage = (event) => {
+                if (event.detail.path !== '/chat') {
+                    return;
+                }
+                const log = document.getElementById('log');
+                const bubble = document.createElement('div');
+                bubble.className = 'user';
+                bubble.textContent = event.detail.parameters.message;
+                log.append(bubble);
+                log.scrollTop = log.scrollHeight;
+            };
+
+            const updateTestSummary = () => {
+                const count = (status) => document.querySelectorAll(`#cases .case.${status}`).length;
+                const notRun = count('not-run');
+                const parts = [`${count('passed')} passed`, `${count('failed') + count('error')} failed`];
+                if (notRun > 0) {
+                    parts.push(`${notRun} not run`);
+                }
+                document.getElementById('test-summary').textContent = parts.join(' · ');
+            };
+
+            // Tests share one action list on the server, so they run one at a time.
+            const runAllTests = async () => {
+                document.body.classList.add('busy');
+                for (const card of document.querySelectorAll('#cases .case')) {
+                    const path = `/eval/cases/${encodeURIComponent(card.dataset.caseId)}/run`;
+                    await htmx.ajax('POST', path, { source: card, target: card, swap: 'outerHTML' });
+                }
+                document.body.classList.remove('busy');
+            };
+        </script>
+    </body>
+</html>

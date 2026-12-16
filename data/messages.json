@@ -1,0 +1,66 @@
+[
+  {
+    "id": "v1",
+    "message": "Tell Mike the plumber he can come to Dana's place Thursday at 10 instead of 9.",
+    "expected": {
+      "delegate": [
+        "run_175f7d"
+      ],
+      "ask_pm": false
+    }
+  },
+  {
+    "id": "v2",
+    "message": "Let the AC technician know Dana will be home all week.",
+    "expected": {
+      "delegate": [
+        "run_3086c4"
+      ],
+      "ask_pm": false
+    }
+  },
+  {
+    "id": "v3",
+    "message": "Send Dana a reminder about her renewal offer.",
+    "expected": {
+      "delegate": [],
+      "ask_pm": true
+    }
+  },
+  {
+    "id": "v4",
+    "message": "Tell Dana Weiss we need her answer on the renewal by Friday.",
+    "expected": {
+      "delegate": [
+        "run_b56212"
+      ],
+      "ask_pm": false
+    }
+  },
+  {
+    "id": "v5",
+    "message": "Dana Levi called me and said she wants to stay another year. Go ahead with it.",
+    "expected": {
+      "delegate": [
+        "run_0d1514"
+      ],
+      "ask_pm": false
+    }
+  },
+  {
+    "id": "v6",
+    "message": "The dishwasher at 7 Maple Court broke again.",
+    "expected": {
+      "delegate": [],
+      "ask_pm": false
+    }
+  },
+  {
+    "id": "v7",
+    "message": "Book a carpet cleaning for 220 Harbor Boulevard.",
+    "expected": {
+      "delegate": [],
+      "ask_pm": false
+    }
+  }
+]
